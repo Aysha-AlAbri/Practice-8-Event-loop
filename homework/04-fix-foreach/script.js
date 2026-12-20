@@ -14,11 +14,12 @@
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
-  [1, 2, 3].forEach(async (n) => {
-    await delay(50);
-    console.log("item " + n);
-  });
 
+    for (const n of [1, 2, 3]){
+      await delay(50);
+      console.log("item " + n);
+    }
+  
   console.log("All done");
 }
 
