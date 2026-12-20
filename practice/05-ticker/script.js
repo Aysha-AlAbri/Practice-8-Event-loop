@@ -12,3 +12,13 @@
 // done
 
 // your code
+let count = 0;
+const ticker = setInterval(() => {
+    count++;
+    console.log(`tick ${count}`);
+
+    if (count === 3) {
+        clearInterval(ticker);
+        console.log("done");
+    }
+}, 100);
