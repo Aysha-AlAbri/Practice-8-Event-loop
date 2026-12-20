@@ -9,4 +9,28 @@
 // Search: abc
 // Search: abcd
 
-// your code
+function debounce(fn, ms) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            fn(...args);
+        }, ms);
+    };
+}
+
+function search(value) {
+    console.log("Search: " + value);
+}
+
+const debouncedSearch = debounce(search, 200);
+
+debouncedSearch("a");
+debouncedSearch("ab");
+debouncedSearch("abc");
+
+setTimeout(() => {
+    debouncedSearch("abcd");
+}, 300);
